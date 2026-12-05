@@ -1,5 +1,17 @@
 # Changelog
 
+## Test build v16 (2026-12-05)
+
+Short version: better sound on iPhones.
+
+### Fixed
+- **iPhone sound:** the app now asks iOS to treat it as media playback, so sound plays even with the side silent switch on. It also resumes audio that iOS has paused (after a call, Siri or switching apps), and wakes audio on the first tap, touch or key press.
+- If sound is still blocked, a short notice appears suggesting what to check (silent switch, volume, Bluetooth). Tap it to dismiss.
+- A very quiet looping audio element runs on iOS only to keep the audio channel open. iOS may show it in the lock screen media controls.
+
+### Technical
+- `sw.js` cache version bumped to `fretmo-v16`.
+
 ## Test build v15 (2026-12-05)
 
 Short version: tuner hold, scale playback with highlighting, chord shape updates from your review and published charts, floppy-icon save buttons, and sounds that stop when you leave a screen.

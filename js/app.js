@@ -771,7 +771,7 @@ function toneWave(){if(!TWV||TWV.c!==ac){const n=24,re=new Float32Array(n+1),im=
 function stopTone(){if(!TV)return;const v=TV;TV=null;try{const t=ac.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(v.g.gain.value,.0001),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+.05);v.o.stop(t+.07)}catch(e){}}
 let HOLD={fr:0,tm:0},TAP={fr:0,t:0,s:0};
 function stopHold(quiet){clearTimeout(HOLD.tm);HOLD.fr=0;if(!quiet&&tab==='tune')render()}
-function play(fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();stopAll();stopTone();pluck(fr,ac.currentTime+.01,6,.5)}catch(e){}}
+function play(fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();stopAll();stopTone();pluck(fr,ac.currentTime+.01,6,.5)}catch(e){}}
 function tunerTap(fr){
  const now=Date.now();
  if(HOLD.fr===fr){stopHold(true);try{stopAll()}catch(e){}render();return}
@@ -781,7 +781,7 @@ function tunerTap(fr){
 function TONEG(fr){return Math.min(.36,Math.max(.14,.2*Math.pow(330/fr,.35)))}
 const MB=[40,45,50,55,59,64];
 let live=[],lastK=null,lastT=0,tm,pf;
-function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}
 function stopAll(){const t=ac?ac.currentTime:0;live.forEach(s=>{try{const g=s.__g;if(g){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.04);s.stop(t+.05)}else s.stop()}catch(e){try{s.stop()}catch(x){}}});live=[]}
 let SLOW={on:false,t:0};
 function stopSlow(){clearTimeout(SLOW.t);SLOW.on=false;try{stopAll()}catch(e){}}
@@ -823,7 +823,7 @@ function pluck(fr,t,len,fade){
  if(len){const e=t+len;g.gain.setValueAtTime(.34,Math.max(t,e-(fade||.12)));g.gain.linearRampToValueAtTime(0,e);s.stop(e+.02);k.stop(e+.02)}
  s.__g=g;k.__g=kg;live.push(s,k);s.onended=()=>{live=live.filter(x=>x!==s&&x!==k)};
 }
-function strum(fs){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+function strum(fs){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
  let k=0;fs.forEach((f,i)=>{if(f===null)return;pluck(440*Math.pow(2,((fs.tt||MB)[i]+f-69)/12),ac.currentTime+.02+k*.08,2.6,.35);k++})}catch(e){}}
 const $nav=document.getElementById('nav'),$v=document.getElementById('v');
 let goTop=false;
@@ -857,6 +857,27 @@ function subNav(){
 function crumb(){if(tab==='home')return '<p class="sub">The Pocket Guitar Toolkit</p>';let t={chords:'Chords',identify:'Chords › Identify a shape',saved:'Chords › Saved groups',scales:'Scales',savedscales:'Scales › Saved scales',tune:'Tune',metronome:'Metronome',tabs:'Tab writer',savedtabs:'Tab writer › Saved',about:'About and tips'}[tab];
  if(tab==='chords'&&C.r!==null)t+=' › '+N[C.r];if(tab==='scales'&&S.r!==null)t+=' › '+N[S.r];const tn=(['chords','identify','scales','saved'].includes(tab)&&!STD())?' · '+tuneName()+' tuning <button class="rst" data-a="treset">Reset</button>':'';return `<p class="crumb">${t}${tn}</p>`}
 function chip(){return M.run&&tab!=='metronome'?'<button class="btn on chip" data-a="mstop">♪ Metronome running · Stop</button>':''}
+
+/* iOS sound unlock: treat the page as media playback (plays with the silent switch on), resume interrupted audio, and say so if sound is blocked */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let SIL=null,unl=false,wtm=0;
+function silentEl(){try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);const a=new Audio('data:audio/wav;base64,'+btoa(s));a.loop=true;a.setAttribute('playsinline','');a.volume=.01;return a}catch(e){return null}}
+function unlockAudio(){
+ try{
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  if(IOS&&!SIL){SIL=silentEl();if(SIL)SIL.play().catch(()=>{})}
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state!=='running')ac.resume();
+  const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0);
+  unl=true;
+ }catch(e){}
+}
+function soundCheck(){
+ clearTimeout(wtm);
+ wtm=setTimeout(()=>{if(ac&&ac.state!=='running'){const el=document.getElementById('sndwarn')||Object.assign(document.createElement('div'),{id:'sndwarn',className:'mut',role:'status'});el.textContent='Sound is blocked on this device. Tap the screen again. If it stays silent, check the silent switch (side of iPhone), the volume, and Bluetooth.';el.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:50;padding:10px 12px;border-radius:10px;background:var(--bg,#fff);border:1px solid currentColor;font-size:14px;text-align:center';el.onclick=()=>el.remove();document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}else{const el=document.getElementById('sndwarn');if(el)el.remove()}},600)
+}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,function f(){unlockAudio();soundCheck()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')try{ac.resume()}catch(e){}});
 document.addEventListener('click',e=>{
  if(SLOW.on&&!e.target.closest('.twk,.twc'))stopSlow();
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
