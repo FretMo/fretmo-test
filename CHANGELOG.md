@@ -1,5 +1,34 @@
 # Changelog
 
+## Test build v34 (2026-12-05)
+
+Short version: a Keys section, practice tools in the metronome, a scale drone, links between chords and scales, and a tidy-up of the layout and button colours across the app.
+
+### Added
+- **Keys** (under Chords, between Identify and Saved): pick a key, Major or Minor, and see its seven chords with numerals. Add 7ths, play them in order, or save them all to a group in one tap.
+- **Transpose** on saved groups: makes a copy of the group in another key (up or down by semitones), re-fingering each chord. The original is untouched.
+- **Chord to scale links:** each chord's **More** page shows the scales that fit it and the keys it belongs to (tap a key to see its chords in Keys).
+- **Scale to chord links:** on a scale, "Chords that fit this scale" lists its triads and 7th chords. Tap one to see its diagram in place (with the 1/2 shapes, save and More), tap it again to close.
+- **Scale drone:** a steady root note, or root and fifth, to play a scale against. It keeps sounding while you play chords or the scale.
+- **Metronome practice tools:** tap tempo, a 1 or 2 bar count-in, and a speed trainer (add BPM every few bars up to a limit). Settings are remembered.
+- About and tips updated for all of the above.
+
+### Changed
+- Chord cards on the main chord pages are simpler: name, **More** and zoom. Save, the 1/2 shape switch and Notes are on the More page.
+- Saved chords use the same card as the other chord screens.
+- Saved group buttons sit in one row, with Play in order first and Delete group moved to the bottom.
+- Buttons follow one colour style: red for delete (darker red for "tap again to confirm"), filled play buttons with a play or stop symbol, and save icons that fill while you are choosing where to save.
+- Chord tabs read Find, Identify, Keys, Saved. Search buttons all say Go.
+- Metronome help is tucked into "How it works". Chip lists no longer stretch single items.
+- New texts translated into Spanish, German, French and Portuguese (Claude-drafted, still to be reviewed by a native speaker).
+
+### Fixed
+- Tab writer notes box no longer runs past the screen edge on small phones.
+- English with German or solfège note names no longer hits a translation error on some messages.
+
+### Technical
+- `sw.js` cache version bumped to `fretmo-v34`.
+
 ## Test build v17 (2026-12-05)
 
 Short version: FretMo now speaks Spanish, German, French and Portuguese, and has a choice of note names.

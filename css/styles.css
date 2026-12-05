@@ -72,7 +72,20 @@ h1{padding-right:118px}
 .ctb{display:flex;gap:4px;flex:none}.ctb .zb{position:static;opacity:1}
 .sb{height:32px;padding:0 11px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:inline-flex;align-items:center;gap:4px;font:600 .72rem/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer}
 .cact{display:flex;justify-content:center;align-items:center;gap:8px}
-.ib{height:32px;width:42px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+.nj .chip2{flex:0 0 auto}.kr .big{flex:1 0 14%;padding:10px 0;font-size:1.05rem}
+.ntr .nt{flex:1 1 auto;min-width:46px;padding:0 6px;letter-spacing:0;text-align:center;min-height:34px;max-width:none}.ntr .nt.on{letter-spacing:0}.ntr .nt:only-child{flex:0 0 auto;min-width:84px}.svb svg{margin-right:6px;vertical-align:middle}
+.sb{height:34px}.ib{height:34px}.num{font:600 .75rem "Instrument Sans",system-ui,sans-serif;color:var(--mut);margin-left:6px}
+.how{margin:10px 0;color:var(--mut);font-size:.9rem}.how summary{cursor:pointer;padding:6px 0}.how p{margin:6px 0;text-align:left}
+#q::placeholder,#sq::placeholder,#qs::placeholder{font-size:.84rem}
+.home .tile:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.ib.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.btn.del,.sb.del{background:#c62828;border-color:#c62828;color:#fff;font-weight:600}.btn.del.warn{background:#8e1b1b;border-color:#8e1b1b}
+.sb.del{height:34px}
+.kst{display:none}
+.ctl.t3{flex-wrap:wrap;justify-content:center}.ctl.t3>b{flex:1 1 100%;text-align:center}.ctl.t3 .ctb{justify-content:center}
+.kst{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}.kst div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.kst b{font-size:.82rem;overflow-wrap:anywhere}.kst .mut{font-size:.75rem}
+.ntr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.mi2{text-align:center}.mi2 input{width:76px;min-width:0;flex:none;text-align:center;font-size:1.3rem;font-weight:700}
+.ib{height:34px;width:42px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
 .ib:hover,.ib:focus-visible{border-color:var(--acc)}
 :root[data-theme="cb"] .ib{border-width:2px}
 .card .mut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -146,7 +159,7 @@ svg text{fill:var(--fg);font-size:11px;font-family:inherit}
 .tw .twfld{display:flex;flex-direction:column;gap:3px;min-width:0}
 .tw .twfld label{font-size:.78rem;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
 .tw input,.tw select,.tw textarea{flex:none;width:100%;min-width:0;min-height:40px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--fg);font:inherit}
-.tw textarea{min-height:64px;resize:vertical}
+.tw textarea{min-height:64px;resize:vertical;box-sizing:border-box;max-width:100%}.tw input,.tw select{box-sizing:border-box}
 .tw #twcpbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;white-space:pre;min-height:140px}
 .tw details{margin:6px 0}.tw summary{cursor:pointer;color:var(--mut);font-size:.9rem;padding:4px 0}
 .tw select:focus-visible,.tw textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
