@@ -144,7 +144,7 @@ function identify(){
  <div class="card" style="max-width:340px;margin:0 auto">${idSvg()}</div>
  <p class="mut" style="text-align:center">${I.start===1?'Showing frets 1 to 5':'Showing from fret '+I.start}. Shape: ${I.f.map(x=>x===null?'x':x).join(' ')}</p>
  <div class="acts"><button class="btn" data-a="ishift" data-v="-1">← Lower</button><button class="btn" data-a="ishift" data-v="1">Higher →</button></div>
- <div class="acts"><button class="btn" data-a="iplay">Play</button><button class="btn" data-a="isave">Save shape</button><button class="btn" data-a="iclear">Clear</button></div>
+ <div class="acts"><button class="btn" data-a="iplay">Play</button><button class="btn svb" data-a="isave" aria-label="Save this shape to a group" title="Save shape">${SAVEI}</button><button class="btn" data-a="iclear">Clear</button></div>
  ${I.f.some(x=>x!==null)?'':nameChord(I.f)}`;
 }
 const GDEF=[{id:'ex1',name:'Pop progression (C Am F G)',chords:[{n:'C',f:[null,3,2,0,1,0]},{n:'Am',f:[null,0,2,2,1,0]},{n:'F',f:[1,3,3,2,1,1]},{n:'G',f:[3,2,0,0,0,3]}]},{id:'ex2',name:'Folk in G',chords:[{n:'G',f:[3,2,0,0,0,3]},{n:'C',f:[null,3,2,0,1,0]},{n:'D',f:[null,null,0,2,3,2]},{n:'Em',f:[0,2,2,0,0,0]}]},{id:'ex3',name:'12-bar blues in A',chords:[{n:'A7',f:[null,0,2,0,2,0]},{n:'D7',f:[null,null,0,2,1,2]},{n:'E7',f:[0,2,0,1,0,0]}]}];
@@ -156,7 +156,7 @@ const gsv=()=>{try{localStorage.setItem('gt-groups',JSON.stringify(SV.groups))}c
 const toastOff=()=>setTimeout(()=>{SV.note='';const t=document.querySelector('.toast');if(t)t.remove()},2200);
 function shape(f){const fr=f.filter(v=>v!==null&&v>0),m=fr.length?Math.min(...fr):1,mx=fr.length?Math.max(...fr):1,open=f.some(v=>v===0),st=(m<=2&&mx<=5)?1:m,bi=[];f.forEach((v,i)=>{if(v===m&&v>0)bi.push(i)});return {start:st,bar:!open&&bi.length>1?[bi[0],bi[bi.length-1],m-st]:null}}
 function picker(){
- if(SV.pend){const p=SV.pend;return `<div class="card pk"><p><b>Save ${esc(p.n)} to:</b></p><div class="acts">${SV.groups.map(g=>`<button class="btn" data-a="pick" data-v="${g.id}">${esc(g.name)}</button>`).join('')}<button class="btn" data-a="pmk">+ New group</button><button class="btn" data-a="pcancel">Cancel</button></div>${SV.mk?`<div class="grid"><input id="gname" placeholder="Group name, e.g. Chorus"><button class="btn on" data-a="gmk">Create and save</button></div>`:''}</div>`}
+ if(SV.pend){const p=SV.pend;return `<div class="card pk"><p><b>Save ${esc(p.n)} to:</b></p><div class="acts">${SV.groups.map(g=>`<button class="btn" data-a="pick" data-v="${g.id}">${esc(g.name)}</button>`).join('')}<button class="btn" data-a="pmk">+ New group</button><button class="btn" data-a="pcancel">Cancel</button></div>${SV.mk?`<div class="grid"><input id="gname" placeholder="Group name, e.g. Chorus"><button class="btn on svb" data-a="gmk" aria-label="Create group and save" title="Create group and save">${SAVEI}</button></div>`:''}</div>`}
  return SV.note?`<div class="card pk toast">${esc(SV.note)}</div>`:'';
 }
 SV.open=SV.open||{};
@@ -169,7 +169,7 @@ function saved(){
   const o=isOpen(g),pv=g.chords.slice(0,4).map(c=>esc(c.n)).join(' \u00b7 ')+(g.chords.length>4?' +'+(g.chords.length-4)+' more':'');
   const head=`<button class="gtog${o?' open':''}" data-a="gtoggle" data-v="${g.id}" aria-expanded="${o}"><span class="gt"><b>${esc(g.name)}</b><span class="mut">${pv||'No chords yet'}</span></span><span class="chev" aria-hidden="true">\u203a</span></button>`;
   if(!o)return `<section class="grp">${head}</section>`;
-  return `<section class="grp">${head}<div class="gbody"><div class="grid">${SV.edit===g.id?`<input id="gname" value="${esc(g.name)}"><button class="btn on" data-a="gsave">Save name</button><button class="btn" data-a="gcancel">Cancel</button>`:`<button class="btn sm" data-a="gren" data-v="${g.id}">Rename</button>`}</div>
+  return `<section class="grp">${head}<div class="gbody"><div class="grid">${SV.edit===g.id?`<input id="gname" value="${esc(g.name)}"><button class="btn on svb" data-a="gsave" aria-label="Save name" title="Save name">${SAVEI}</button><button class="btn" data-a="gcancel">Cancel</button>`:`<button class="btn sm" data-a="gren" data-v="${g.id}">Rename</button>`}</div>
   <div class="cards">${chordCards(g)}</div>
   ${SV.adding===g.id?bld(g):''}<div class="acts"><button class="btn" data-a="gaddopen" data-v="${g.id}">${SV.adding===g.id?'Done adding':'+ Add chords'}</button><button class="btn" data-a="gplay" data-v="${g.id}">Play in order</button><button class="btn sm" data-a="gdel" data-v="${g.id}">${SV.del===g.id?'Tap again to delete group':'Delete group'}</button></div></div></section>`}).join('');
  return h;
@@ -182,8 +182,8 @@ try{const x=JSON.parse(localStorage.getItem('gt-mlast')||'null');if(Array.isArra
 const mCur=()=>CM.find(c=>c.bpm===M.bpm&&c.num===M.num&&c.den===M.den&&(!(M.den>=8&&M.num>=6&&M.num%3===0)||c.grp===M.grp));
 function mPre(){
  const cur=mCur(),sug=M.num+'/'+M.den+' at '+M.bpm;
- const form=M.naming==='new'?`<div class="grid"><input id="mname" maxlength="28" value="${esc(sug)}" autocomplete="off"><button class="btn on" data-a="msavego">Save</button><button class="btn" data-a="mcancel">Cancel</button></div>`:(M.naming==='ren'&&cur?`<div class="grid"><input id="mname" maxlength="28" value="${esc(cur.name)}" autocomplete="off"><button class="btn on" data-a="mrngo" data-v="${cur.id}">Save name</button><button class="btn" data-a="mcancel">Cancel</button></div>`:'');
- return (CM.length?`<p class="mut" style="margin:12px 0 2px;text-align:center">Saved settings</p><div class="grid jx">${CM.map(c=>`<button class="chip2 ${cur&&cur.id===c.id?'on':''}" data-a="msel" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`:'')+`<div class="acts">${cur?`<button class="btn" data-a="mrn">Rename</button><button class="btn" data-a="mdel" data-v="${cur.id}">${M.del===cur.id?'Tap again to remove':'Remove saved'}</button>`:'<button class="btn" data-a="msave">Save these settings</button>'}</div>`+form;
+ const form=M.naming==='new'?`<div class="grid"><input id="mname" maxlength="28" value="${esc(sug)}" autocomplete="off"><button class="btn on svb" data-a="msavego" aria-label="Save" title="Save">${SAVEI}</button><button class="btn" data-a="mcancel">Cancel</button></div>`:(M.naming==='ren'&&cur?`<div class="grid"><input id="mname" maxlength="28" value="${esc(cur.name)}" autocomplete="off"><button class="btn on svb" data-a="mrngo" data-v="${cur.id}" aria-label="Save name" title="Save name">${SAVEI}</button><button class="btn" data-a="mcancel">Cancel</button></div>`:'');
+ return (CM.length?`<p class="mut" style="margin:12px 0 2px;text-align:center">Saved settings</p><div class="grid jx">${CM.map(c=>`<button class="chip2 ${cur&&cur.id===c.id?'on':''}" data-a="msel" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`:'')+`<div class="acts">${cur?`<button class="btn" data-a="mrn">Rename</button><button class="btn" data-a="mdel" data-v="${cur.id}">${M.del===cur.id?'Tap again to remove':'Remove saved'}</button>`:'<button class="btn svb" data-a="msave" aria-label="Save these settings" title="Save these settings">'+SAVEI+'</button>'}</div>`+form;
 }
 const mRef=()=>{if(M.naming)return;const mp=document.getElementById('mpre');if(mp)mp.innerHTML=mPre()};
 function mCmp(){return M.den>=8&&M.num>=6&&M.num%3===0}
@@ -232,11 +232,12 @@ function about(){
  <ul class="tips">
  <li><b>Hear a chord:</b> tap any chord diagram to hear it strummed. Double tap to hear it one string at a time, which is handy for finding a buzzing string.</li>
  <li><b>Quick search:</b> on Home, type what you want, such as C chord, D Ionian, E over C, tuner or metronome 6/8, and the app takes you straight there.</li>${SR?'<li><b>Voice:</b> tap the microphone beside a search box and say what you want, such as \u201cB flat major\u201d or \u201cE over C\u201d. Tap it again, or press Escape, to cancel.</li>':''}
- <li><b>Name a shape:</b> on the Identify screen, tap a chord shape onto the diagram and the app names it. Save shape adds it to your groups.</li>
- <li><b>Save chords:</b> use + Save under any chord to put it in a group, for a song perhaps. Play in order strums the group’s chords one after another.</li>
+ <li><b>Name a shape:</b> on the Identify screen, tap a chord shape onto the diagram and the app names it. The floppy icon beside Play adds it to your groups.</li>
+ <li><b>Save chords:</b> use the floppy icon under any chord to put it in a group, for a song perhaps. Play in order strums the group’s chords one after another.</li>
  <li><b>Scales:</b> tap a dot to hear that note. Box select zooms into an area of the neck, and Choose range shows the most compact way to play between two notes. Tap Play scale again to stop it.</li>
+ <li><b>Tuner:</b> tap a note to hear it. Double-tap to hold it, which repeats the note until you tap it again, so you can keep tuning without touching the screen.</li>
  <li><b>Other tunings:</b> choose one on the Tune screen, or set your own and save it, and the chords, scales and Identify screens follow it.</li>
- <li><b>Metronome:</b> type any tempo and time signature. In 6/8, 9/8 and 12/8 you can feel the beats in groups of three. Save settings you use often. It keeps going while you look at other screens.</li>
+ <li><b>Metronome:</b> type any tempo and time signature. In 6/8, 9/8 and 12/8 you can feel the beats in groups of three. Save settings you use often with the floppy icon. It keeps going while you look at other screens.</li>
  <li><b>Tab writer:</b> tap a cell on the six strings and type a fret number. Stack numbers in one column for a chord, and use the symbol keys for hammer-ons, bends, slides and vibrato. Play it back, save it, and export it as a PDF or text.</li>
  <li><b>Getting around:</b> tap the title at the top to go back to Home. The Back button on your phone moves up one screen.</li>
  </ul>
@@ -340,6 +341,9 @@ function savedscales(){
  if(!SS.length)return '<p class="mut">No saved scales yet. Open any scale and tap the floppy icon beside its name to save it here, together with the tuning you are using.</p>';
  return SS.map(s=>`<div class="srow"><button class="gtog" data-a="sopen" data-v="${s.id}"><span class="gt"><b>${esc(N[s.r]+' '+s.t)}</b><span class="mut">${esc(tnOf(s.tu||STDM))} tuning</span></span><span class="chev" aria-hidden="true">\u203a</span></button><button class="btn sm" data-a="srem" data-v="${s.id}">Remove</button></div>`).join('');
 }
+const OV={'Dbm7':{0:'x,x,2,4,2,4',1:'x,4,6,4,5,4'},'Ddim':{0:'x,x,0,1,3,1',1:'x,5,6,7,6,x'},'D7sus4':{0:'x,0,0,2,1,3',1:'x,5,7,5,8,5'},'Eb':{0:'x,x,5,3,4,3',1:'x,6,8,8,8,6'},'Ebm':{0:'x,x,4,3,4,2',1:'x,6,8,8,7,6'},'Eb7':{0:'x,x,1,3,2,3',1:'x,6,8,6,8,6'},'Ebm7':{0:'x,x,1,3,2,2',1:'x,6,8,6,7,6'},'Ebmaj7':{0:'x,x,1,3,3,3',1:'x,6,8,7,8,6'},'Ebdim':{0:'x,x,1,2,4,2',1:'x,6,7,8,7,x'},'Ebsus4':{0:'x,x,1,3,4,4',1:'x,6,8,8,9,6'},'F#9':{0:'x,1,2,1,2,2',1:'2,1,2,1,2,2'},'Ab7':{0:'x,x,1,1,1,2',1:'4,6,4,5,4,4'},'Abm7':{0:'x,x,4,4,4,4',1:'4,6,4,4,4,4'},'Abmaj7':{0:'x,x,1,1,1,3',1:'4,6,5,5,4,4'},'Abdim':{0:'x,x,0,4,0,4',1:'4,5,6,4,x,x'},'Abaug':{0:'x,x,2,1,1,0',1:'x,x,6,5,5,0'},'Bb7':{0:'x,x,3,3,3,4',1:'x,1,3,1,3,1'},'Bbaug':{0:'x,x,0,3,3,2',1:'x,1,0,3,3,2'},'Dadd9':{0:'0,0,0,2,3,2',1:'10,7,7,7,7,10'},'Fm6':{0:'x,x,0,1,1,1',1:'1,3,3,1,3,1'},'FmMaj7':{0:'x,3,3,1,1,0',1:'1,3,2,1,1,1'},'F#m6':{0:'x,x,1,2,2,2',1:'2,0,1,2,2,2'},'Gm6':{0:'x,x,2,3,3,3',1:'3,5,5,3,5,3'},'Abm6':{0:'x,x,1,1,0,1',1:'4,6,6,4,6,4'},'Amadd9':{0:'0,2,2,2,1,0',1:'5,7,7,5,5,7'},'Am6':{0:'x,0,2,2,1,2',1:'5,0,4,5,5,0'},'Bb6':{0:'x,x,3,3,3,3',1:'6,5,0,0,6,6'},'Bm6':{0:'x,x,4,4,3,4',1:'7,9,9,7,9,7'},'B7#9':{0:'x,2,1,2,3,x',1:'7,6,7,7,7,7'},'B7#5':{0:'x,2,1,2,0,3',1:'7,10,7,8,8,7'},'BmMaj7':{0:'x,2,0,3,3,2',1:'7,9,8,7,7,7'},'Dm/A':{0:'x,0,0,2,3,1',1:'5,5,7,7,6,5'},'Csus4':{0:'x,3,3,0,1,x'},'Dbsus2':{0:'x,4,6,6,4,4',1:'9,11,13,x,x,x'},'Dsus4':{0:'x,x,0,2,3,3'},'Ebsus2':{0:'x,6,8,8,6,6',1:'11,11,13,x,x,x'},'Faug':{0:'x,x,3,2,2,1'},'Fsus2':{0:'x,x,3,0,1,1'},'F#aug':{0:'2,1,0,3,x,x'},'Gm':{0:'3,1,0,0,x,x'},'Gmaj7':{0:'3,x,4,4,3,x'},'Ab9':{0:'x,11,10,11,11,11'},'B7':{0:'x,2,1,2,0,2',1:'x,2,4,2,4,2'},'Cmadd9':{0:'x,3,0,0,4,3',1:'x,x,10,8,8,10'},'Aaug':{1:'x,0,7,6,6,5'},'Cadd9':{1:'x,x,10,9,8,10'}};
+function mkV(s){const f=s.split(',').map(x=>x==='x'?null:+x),fr=f.filter(x=>x),m=Math.min(...fr),hasO=f.includes(0),st=(hasO||Math.max(...fr)<=4)?1:m;let bar=null;if(!hasO||m>0){const ix=f.map((x,i)=>x===m?i:-1).filter(i=>i>=0);if(ix.length>1&&!f.slice(ix[0],ix[ix.length-1]+1).some(x=>x===0))bar=[ix[0],ix[ix.length-1]]}return{f,bar,start:st,l:hasO?'Open':'Fret '+m}}
+function ov(vs,nm){if(TU.m.join()!==STDM.join()||!OV[nm])return vs;const o=OV[nm],r=vs.slice();for(const i in o)r[+i]=mkV(o[i]);return r.filter(Boolean)}
 function two(vs){const o=vs.filter(v=>v.l==='Open'),b=vs.filter(v=>v.l!=='Open').sort((x,y)=>x.start-y.start);return o.concat(b).slice(0,2)}
 let Z={};
 const ZIN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',ZOUT='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
@@ -351,12 +355,12 @@ function chords(){
  let h=head+`<div class="grid"><button class="btn" data-a="back">← All keys</button></div><div class="seg">${[['main',n+' chords'],['more','More chords'],['slash','Slash chords']].map(([k,t])=>`<button class="sg ${C.v===k?'on':''}" data-a="view" data-v="${k}">${t}</button>`).join('')}</div>`;
  if(C.only)h+=`<div class="grid"><button class="btn" data-a="view" data-v="${C.v}">Show all ${n} ${C.v==='more'?'more chords':'chords'}</button></div>`;
  if(C.v==='main'){
-  h+=`<div class="cards">${QN.filter(([k])=>!C.only||k===C.only).map(([k])=>cell(two(voicings(r,k)),n+SUF[k],'m|'+r+'|'+k,'c')).join('')}</div>`;
+  h+=`<div class="cards">${QN.filter(([k])=>!C.only||k===C.only).map(([k])=>cell(ov(two(voicings(r,k)),n+SUF[k]),n+SUF[k],'m|'+r+'|'+k,'c')).join('')}</div>`;
  }else if(C.v==='more'){
-  h+=`<div class="cards">${MORE.filter(m=>!C.only||m[0]===C.only).map(m=>cell(gen(r,m[2],m[3],r),n+m[1],'o|'+r+'|'+m[0],'c')).join('')}</div>`;
+  h+=`<div class="cards">${MORE.filter(m=>!C.only||m[0]===C.only).map(m=>cell(ov(gen(r,m[2],m[3],r),n+m[1]),n+m[1],'o|'+r+'|'+m[0],'c')).join('')}</div>`;
  }else{
   const sq=SQ.find(x=>x[0]===C.q)||SQ[0],b=C.b===null?(r+sq[2][1])%12:C.b;
-  h+=`<p class="mut">Chord type</p><div class="eq5">${SQ.map(x=>`<button class="chip2 ${x[0]===sq[0]?'on':''}" data-a="qual" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mut">Bass note (the lowest note played)</p><div class="eq6">${N.map((x,i)=>`<button class="chip2 ${i===b?'on':''}" data-a="bass" data-v="${i}">${x}</button>`).join('')}</div><div class="cards">${cell(gen(r,sq[2],sq[3],b),n+SUF[sq[0]]+'/'+N[b],'s|'+r+'|'+sq[0]+'|'+b,'c')}</div>`;
+  h+=`<p class="mut">Chord type</p><div class="eq5">${SQ.map(x=>`<button class="chip2 ${x[0]===sq[0]?'on':''}" data-a="qual" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mut">Bass note (the lowest note played)</p><div class="eq6">${N.map((x,i)=>`<button class="chip2 ${i===b?'on':''}" data-a="bass" data-v="${i}">${x}</button>`).join('')}</div><div class="cards">${cell(ov(gen(r,sq[2],sq[3],b),n+SUF[sq[0]]+'/'+N[b]),n+SUF[sq[0]]+'/'+N[b],'s|'+r+'|'+sq[0]+'|'+b,'c')}</div>`;
  }
  return h;
 }
@@ -405,14 +409,14 @@ const STD=()=>TU.m.join()===STDM.join(),tnOf=t=>(allT().find(p=>p[1].join()===t.
 const tsv=()=>{TU.naming=false;TU.ren=false;TU.del=null;applyTuning();try{localStorage.setItem('gt-tuning',JSON.stringify(TU.m))}catch(e){}};
 function tune(){
  const cur=allT().find(p=>p[1].join()===TU.m.join()),std=TU.m.join()===STDM.join(),saved=CT.find(c=>c.m.join()===TU.m.join());
- return `<p class="mut">Choose a tuning, or set the note you want for each string with the pickers and the − and + buttons. Tap a note to hear it and tune to it.</p>
+ return `<p class="mut">Choose a tuning, or set the note you want for each string with the pickers and the − and + buttons. Tap a note to hear it and tune to it, or double-tap to hold it until you tap it again.</p>
  <div class="grid jx">${PRE.map((p,i)=>`<button class="chip2 ${p[1].join()===TU.m.join()?'on':''}" data-a="tpre" data-v="${i}">${p[0]}</button>`).join('')}</div>
  ${CT.length?`<p class="mut" style="margin:10px 0 2px">Saved tunings</p><div class="grid jx">${CT.map(c=>`<button class="chip2 ${c.m.join()===TU.m.join()?'on':''}" data-a="tsel" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`:''}
  <h2>${cur?esc(cur[0]):'Custom tuning'}</h2>
- ${TU.m.map((m,i)=>`<div class="trow"><span class="mut tlab">${['6th','5th','4th','3rd','2nd','1st'][i]}</span><button class="btn tst" data-a="tstep" data-v="${i},-1" aria-label="Down a semitone">−</button><select id="tn${i}" aria-label="Note for string ${6-i}">${N.map((x,k)=>`<option value="${k}" ${k===m%12?'selected':''}>${x}</option>`).join('')}</select><button class="btn tst" data-a="tstep" data-v="${i},1" aria-label="Up a semitone">+</button><button class="btn tplay" data-a="play" data-v="${fq(m).toFixed(2)}"><b>${nn(m)}</b><span class="mut">${fq(m).toFixed(1)} Hz</span></button></div>`).join('')}
- <div class="acts"><button class="btn" data-a="tall">Play all in turn</button>${std?'':'<button class="btn" data-a="treset">Reset to standard</button>'}${cur?'':'<button class="btn" data-a="tsave">Save tuning</button>'}${saved?`<button class="btn" data-a="trn">Rename</button><button class="btn" data-a="tdel" data-v="${saved.id}">${TU.del===saved.id?'Tap again to remove':'Remove saved tuning'}</button>`:''}</div>
- ${TU.naming&&!cur?'<div class="grid"><input id="tname" maxlength="28" placeholder="Name this tuning, e.g. Open Db" autocomplete="off"><button class="btn on" data-a="tsavego">Save</button><button class="btn" data-a="tsavecancel">Cancel</button></div>':''}
- ${TU.ren&&saved?`<div class="grid"><input id="tname" maxlength="28" value="${esc(saved.name)}" autocomplete="off"><button class="btn on" data-a="trngo" data-v="${saved.id}">Save name</button><button class="btn" data-a="tsavecancel">Cancel</button></div>`:''}
+ ${TU.m.map((m,i)=>`<div class="trow"><span class="mut tlab">${['6th','5th','4th','3rd','2nd','1st'][i]}</span><button class="btn tst" data-a="tstep" data-v="${i},-1" aria-label="Down a semitone">−</button><select id="tn${i}" aria-label="Note for string ${6-i}">${N.map((x,k)=>`<option value="${k}" ${k===m%12?'selected':''}>${x}</option>`).join('')}</select><button class="btn tst" data-a="tstep" data-v="${i},1" aria-label="Up a semitone">+</button><button class="btn tplay${HOLD.fr===+fq(m).toFixed(2)?' on':''}" data-a="play" data-v="${fq(m).toFixed(2)}"><b>${nn(m)}</b>${HOLD.fr===+fq(m).toFixed(2)?'<span>Holding</span>':`<span class="mut">${fq(m).toFixed(1)} Hz</span>`}</button></div>`).join('')}
+ <div class="acts"><button class="btn" data-a="tall">Play all in turn</button>${std?'':'<button class="btn" data-a="treset">Reset to standard</button>'}${cur?'':'<button class="btn svb" data-a="tsave" aria-label="Save this tuning" title="Save tuning">'+SAVEI+'</button>'}${saved?`<button class="btn" data-a="trn">Rename</button><button class="btn" data-a="tdel" data-v="${saved.id}">${TU.del===saved.id?'Tap again to remove':'Remove saved tuning'}</button>`:''}</div>
+ ${TU.naming&&!cur?'<div class="grid"><input id="tname" maxlength="28" placeholder="Name this tuning, e.g. Open Db" autocomplete="off"><button class="btn on svb" data-a="tsavego" aria-label="Save" title="Save">'+SAVEI+'</button><button class="btn" data-a="tsavecancel">Cancel</button></div>':''}
+ ${TU.ren&&saved?`<div class="grid"><input id="tname" maxlength="28" value="${esc(saved.name)}" autocomplete="off"><button class="btn on svb" data-a="trngo" data-v="${saved.id}" aria-label="Save name" title="Save name">${SAVEI}</button><button class="btn" data-a="tsavecancel">Cancel</button></div>`:''}
  ${std?'':'<p class="mut">The chord, scale and identify pages now follow this tuning. Saved groups and saved scales remember the tuning they were saved in.</p>'}`;
 }
 /* ---------- Tab writer (integrated) ---------- */
@@ -765,23 +769,34 @@ let ac;
 let TV=null,TWV=null;
 function toneWave(){if(!TWV||TWV.c!==ac){const n=24,re=new Float32Array(n+1),im=new Float32Array(n+1);for(let k=1;k<=n;k++)im[k]=(k===1?.6:1)/Math.pow(k,1.1);TWV={c:ac,w:ac.createPeriodicWave(re,im)}}return TWV.w}
 function stopTone(){if(!TV)return;const v=TV;TV=null;try{const t=ac.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(v.g.gain.value,.0001),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+.05);v.o.stop(t+.07)}catch(e){}}
-function play(fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();stopTone();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),G=TONEG(fr);
- o.setPeriodicWave(toneWave());o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(G,t+.02);g.gain.setValueAtTime(G,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+4);
- o.connect(g);g.connect(bus());o.start(t);o.stop(t+4.1);TV={o:o,g:g}}catch(e){}}
+let HOLD={fr:0,tm:0},TAP={fr:0,t:0,s:0};
+function stopHold(quiet){clearTimeout(HOLD.tm);HOLD.fr=0;if(!quiet&&tab==='tune')render()}
+function play(fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();stopAll();stopTone();pluck(fr,ac.currentTime+.01,6,.5)}catch(e){}}
+function tunerTap(fr){
+ const now=Date.now();
+ if(HOLD.fr===fr){stopHold(true);try{stopAll()}catch(e){}render();return}
+ if(TAP.fr===fr&&now-TAP.t<350){TAP.t=0;HOLD.fr=fr;clearTimeout(HOLD.tm);const rest=()=>{if(HOLD.fr!==fr)return;play(fr);HOLD.tm=setTimeout(rest,3000)};HOLD.tm=setTimeout(rest,Math.max(300,3000-(now-TAP.s)));render();return}
+ const was=HOLD.fr;stopHold(true);PT.forEach(clearTimeout);PT=[];TAP={fr:fr,t:now,s:now};play(fr);if(was)render();
+}
 function TONEG(fr){return Math.min(.36,Math.max(.14,.2*Math.pow(330/fr,.35)))}
 const MB=[40,45,50,55,59,64];
 let live=[],lastK=null,lastT=0,tm,pf;
 function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
-function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live=[]}
-function slow(fs){try{ctx();stopAll();let k=0;fs.forEach((f,i)=>{if(f===null)return;pluck(440*Math.pow(2,((fs.tt||MB)[i]+f-69)/12),ac.currentTime+.05+k*.8);k++})}catch(e){}}
+function stopAll(){const t=ac?ac.currentTime:0;live.forEach(s=>{try{const g=s.__g;if(g){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.04);s.stop(t+.05)}else s.stop()}catch(e){try{s.stop()}catch(x){}}});live=[]}
+let SLOW={on:false,t:0};
+function stopSlow(){clearTimeout(SLOW.t);SLOW.on=false;try{stopAll()}catch(e){}}
+function slow(fs){try{ctx();stopAll();clearTimeout(SLOW.t);let k=0;fs.forEach((f,i)=>{if(f===null)return;pluck(440*Math.pow(2,((fs.tt||MB)[i]+f-69)/12),ac.currentTime+.05+k*.8,2.6,.35);k++});SLOW.on=true;SLOW.t=setTimeout(()=>{SLOW.on=false},k*800+2800)}catch(e){}}
 let lastTab=null;
-function silence(){try{stopAll()}catch(e){}stopTone();PT.forEach(clearTimeout);PT=[];clearTimeout(tm);lastK=null;stopScale()}
-function stopScale(){if(S.pl){stopAll();clearTimeout(S.plt)}S.pl=false}
+function silence(){try{stopAll()}catch(e){}stopTone();stopHold(true);PT.forEach(clearTimeout);PT=[];clearTimeout(tm);lastK=null;stopScale()}
+const SPD=.5;
+function hl(m){unhl();document.querySelectorAll('circle[data-a="note"][data-v="'+m+'"]').forEach(c=>c.classList.add('hit'))}
+function unhl(){document.querySelectorAll('circle.hit').forEach(c=>c.classList.remove('hit'))}
+function stopScale(){if(S.pl){stopAll();clearTimeout(S.plt);(S.hlt||[]).forEach(clearTimeout);S.hlt=[]}S.pl=false;unhl()}
 function playScale(){if(S.pl){stopScale();return}try{ctx();stopAll();const pcs=SC[S.t].map(x=>(S.r+x)%12),up=[];
  if(S.path){S.path.forEach(p=>{const m=MB[p[0]]+p[1];if(!up.includes(m))up.push(m)});up.sort((x,y)=>x-y)}
  else if(S.box){const b=S.box;for(let s=b.s1;s<=b.s2;s++)for(let f=b.f1;f<=b.f2;f++){const m=MB[s]+f;if(pcs.includes(m%12)&&!up.includes(m))up.push(m)}up.sort((x,y)=>x-y)}
  else{const lo=52+((S.r-4+12)%12);for(let m=lo;m<=lo+12;m++)if(pcs.includes(m%12))up.push(m)}
- const seq=up.concat(up.slice(0,-1).reverse());seq.forEach((m,k)=>pluck(440*Math.pow(2,(m-69)/12),ac.currentTime+.05+k*.4));S.pl=true;S.plt=setTimeout(()=>{S.pl=false;const sb=document.querySelector('[data-a="scale"]');if(sb){sb.classList.remove('on');sb.textContent='Play scale up and down'}},seq.length*400+250)}catch(e){}}
+ const seq=up.concat(up.slice(0,-1).reverse());seq.forEach((m,k)=>pluck(440*Math.pow(2,(m-69)/12),ac.currentTime+.05+k*SPD,SPD));S.hlt=seq.map((m,k)=>setTimeout(()=>hl(m),50+k*SPD*1000));S.pl=true;S.plt=setTimeout(()=>{S.pl=false;unhl();const sb=document.querySelector('[data-a="scale"]');if(sb){sb.classList.remove('on');sb.textContent='Play scale up and down'}},seq.length*SPD*1000+250)}catch(e){}}
 let BUS=null,KNK=null;
 function bus(){
  if(BUS&&BUS.c===ac)return BUS.i;
@@ -798,17 +813,18 @@ function knock(){
  for(let i=0;i<n;i++){p=.85*p+.15*(Math.random()*2-1);o[i]=p*Math.exp(-i/(n*.18))*3}
  KNK={c:ac,b:b};return b;
 }
-function pluck(fr,t){
- const sr=ac.sampleRate,n=Math.floor(sr*2.6),d=Math.round(sr/fr),b=ac.createBuffer(1,n,sr),o=b.getChannelData(0);let p=0;
+function pluck(fr,t,len,fade){
+ const sr=ac.sampleRate,n=Math.floor(sr*Math.max(2.6,(len||0)+.05)),d=Math.round(sr/fr),b=ac.createBuffer(1,n,sr),o=b.getChannelData(0);let p=0;
  for(let i=0;i<d;i++){p=.55*p+.45*(Math.random()*2-1);o[i]=p*1.6}
  const dk=.4955+Math.min(.0035,Math.max(0,(330-fr)/330*.0035));
  for(let i=d+1;i<n;i++)o[i]=dk*(o[i-d]+o[i-d-1]);
  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.34;s.connect(g);g.connect(bus());s.start(t);
  const k=ac.createBufferSource(),kg=ac.createGain();k.buffer=knock();kg.gain.value=.3;k.connect(kg);kg.connect(bus());k.start(t);
- live.push(s,k);s.onended=()=>{live=live.filter(x=>x!==s&&x!==k)};
+ if(len){const e=t+len;g.gain.setValueAtTime(.34,Math.max(t,e-(fade||.12)));g.gain.linearRampToValueAtTime(0,e);s.stop(e+.02);k.stop(e+.02)}
+ s.__g=g;k.__g=kg;live.push(s,k);s.onended=()=>{live=live.filter(x=>x!==s&&x!==k)};
 }
 function strum(fs){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
- let k=0;fs.forEach((f,i)=>{if(f===null)return;pluck(440*Math.pow(2,((fs.tt||MB)[i]+f-69)/12),ac.currentTime+.02+k*.08);k++})}catch(e){}}
+ let k=0;fs.forEach((f,i)=>{if(f===null)return;pluck(440*Math.pow(2,((fs.tt||MB)[i]+f-69)/12),ac.currentTime+.02+k*.08,2.6,.35);k++})}catch(e){}}
 const $nav=document.getElementById('nav'),$v=document.getElementById('v');
 let goTop=false;
 let TH='light';try{TH=localStorage.getItem('gt-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
@@ -842,7 +858,9 @@ function crumb(){if(tab==='home')return '<p class="sub">The Pocket Guitar Toolki
  if(tab==='chords'&&C.r!==null)t+=' › '+N[C.r];if(tab==='scales'&&S.r!==null)t+=' › '+N[S.r];const tn=(['chords','identify','scales','saved'].includes(tab)&&!STD())?' · '+tuneName()+' tuning <button class="rst" data-a="treset">Reset</button>':'';return `<p class="crumb">${t}${tn}</p>`}
 function chip(){return M.run&&tab!=='metronome'?'<button class="btn on chip" data-a="mstop">♪ Metronome running · Stop</button>':''}
 document.addEventListener('click',e=>{
+ if(SLOW.on&&!e.target.closest('.twk,.twc'))stopSlow();
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(HOLD.fr&&a!=='play'){stopHold(true);try{stopAll()}catch(e){}}
  if(['tab','home','sroot','stype','sgrp','sback','sgo','bm','rm','unbox','sopen'].includes(a))stopScale();
  if(['root','back','sroot','sback','view','go','sgo'].includes(a)){goTop=true;Z={};NT={}}
  if(a==='tab'||a==='home'){const t=a==='home'?'home':v;setTab(t);goTop=true;Z={};NT={};TU.del=null;TU.naming=false;TU.ren=false;M.naming=null;M.del=null;if(t==='chords'){C.r=null;C.only=null;msg=''}if(t==='scales'){S.r=null;S.box=null;S.c1=null;S.bm=false;smsg=''}SV.note='';SV.pend=null;SV.mk=false;SV.edit=null;SV.del=null}
@@ -857,11 +875,11 @@ document.addEventListener('click',e=>{
   else msg='Chord not recognised. Try C major, Bb, F#m, D7 or E/C.'}
  else if(a==='sroot'){S.r=+v;if(S.path){S.path=null;S.box=null}}
  else if(a==='stype'){S.t=v;if(S.path){S.path=null;S.box=null}}
- else if(a==='play'){play(+v);return}
+ else if(a==='play'){tunerTap(+v);return}
  else if(a==='chord'){const fs=v.split(',').map(x=>x==='x'?null:+x);fs.tt=b.dataset.t?b.dataset.t.split(',').map(Number):null;try{ctx()}catch(e){}
   if(lastK===v){clearTimeout(tm);lastK=null;slow(fs)}
   else{if(lastK!==null){clearTimeout(tm);strum(pf)}pf=fs;lastK=v;tm=setTimeout(()=>{lastK=null;strum(fs)},300)}return}
- else if(a==='note'){try{ctx();pluck(440*Math.pow(2,(+v-69)/12),ac.currentTime+.01)}catch(e){}return}
+ else if(a==='note'){try{ctx();pluck(440*Math.pow(2,(+v-69)/12),ac.currentTime+.01)}catch(e){}if(!S.pl){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),700)}return}
  else if(a==='bm'){S.bm=!S.bm;S.c1=null;S.rm=false;if(S.bm){S.box=null;S.path=null}}
  else if(a==='rm'){S.rm=!S.rm;S.c1=null;S.bm=false;if(S.rm){S.box=null;S.path=null}}
  else if(a==='cell'){const cs=+v.split(',')[0],cf=+v.split(',')[1];try{ctx();const m=MB[cs]+cf;if(SC[S.t].some(x=>(S.r+x)%12===m%12))pluck(440*Math.pow(2,(m-69)/12),ac.currentTime+.01)}catch(e){}
@@ -931,7 +949,7 @@ document.addEventListener('click',e=>{
  render();
 });
 document.addEventListener('change',e=>{const id=e.target.id;
- if(/^tn\d$/.test(id)){const i=+id[2],base=STDM[i];let d=(+e.target.value-base%12+12)%12;if(d>6)d-=12;TU.m[i]=base+d;tsv();render();return}
+ if(/^tn\d$/.test(id)){if(HOLD.fr){stopHold(true);try{stopAll()}catch(e){}}const i=+id[2],base=STDM[i];let d=(+e.target.value-base%12+12)%12;if(d>6)d-=12;TU.m[i]=base+d;tsv();render();return}
  if(id!=='mbpm'&&id!=='mnum'&&id!=='mden')return;
  const v=parseInt(e.target.value,10);let bad='';
  if(id==='mbpm'){if(!isNaN(v))M.bpm=Math.max(20,Math.min(300,v))}
