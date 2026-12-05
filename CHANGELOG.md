@@ -1,5 +1,29 @@
 # Changelog
 
+## Test build v17 (2026-12-05)
+
+Short version: FretMo now speaks Spanish, German, French and Portuguese, and has a choice of note names.
+
+### Added
+- **Settings screen** (link on Home, beside About and tips) with two choices:
+  - **Language:** English, Español, Deutsch, Français, Português. The first time, the app uses your device language if it is one of these, otherwise English. Your choice is remembered.
+  - **Note names:** letters (C D E F G A B), German (H for B, B for Bb), or solfège (Do Re Mi Fa Sol La Si, with the Spanish, French or Portuguese spelling to match the language). The setting changes notes, chords, scales, the fretboard and the tuner.
+- Around 320 translated texts: buttons, headings, hints, About and tips, messages and screen reader labels, including scale and mode names.
+
+### How it works
+- Translation is a display layer. The app's text stays in English underneath and is swapped as screens appear, so saved groups, saved tabs, tunings and the chord engine are unchanged.
+- Anything without a translation falls back to English.
+
+### Known limits
+- Quick search, chord and scale search boxes, and voice search still understand English terms and letter note names.
+- Names you type yourself (groups, tabs, saved tunings) and the three starter groups stay as written.
+- Tab writer exports (PDF and text) stay in English.
+- Asian languages are not included yet.
+- The translations were drafted by Claude. A native-speaking guitarist should review the music terms before wide release.
+
+### Technical
+- `sw.js` cache version bumped to `fretmo-v17`.
+
 ## Test build v16 (2026-12-05)
 
 Short version: better sound on iPhones.
