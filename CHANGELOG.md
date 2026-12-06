@@ -1,5 +1,25 @@
 # Changelog
 
+## Test build v45 (2026-12-06)
+
+Short version: a new Saved section with songs, a tidier Tab writer, and a consistency pass across the app.
+
+### Added
+- **Saved section** (home screen): chord groups, scales, tunings, tabs and metronome settings in one place. **Songs** group any mix of them for one piece.
+- **Settings and About icons** in the top corner.
+- **Help text setting:** hide the tips and explanations once you know your way around.
+- Collapsible sections for "Scales that fit this chord", "Keys this chord belongs to" and "Chords that fit this scale".
+
+### Changed
+- Saved subsections removed from Chords, Scales and Tab writer (kept in Tune and Metronome, and in Saved).
+- Tab writer: New and Save at the top, button rows regrouped and centred, collapsible Notes, Play and Export, "Add chord name", starts blank with 8 columns, diagram 15% smaller. "Add 4 columns" removed.
+- Chord card "More" is now a ··· button; chord detail has 1/2, Save and zoom on one row.
+- Consistency: icon-only save buttons, "Tap again to delete" everywhere, Play/Stop wording, "Open" for saved items, chevron collapsibles, larger tap targets, centred button rows.
+- About page updated (fonts note now depends on the build; new tips).
+
+### Removed
+- Metronome count-in.
+
 ## Test build v34 (2026-12-05)
 
 Short version: a Keys section, practice tools in the metronome, a scale drone, links between chords and scales, and a tidy-up of the layout and button colours across the app.
