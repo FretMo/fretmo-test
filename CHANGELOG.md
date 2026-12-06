@@ -1,5 +1,14 @@
 # Changelog
 
+## Test build v48 (2026-12-06)
+
+Short version: the new FretMo logo, the pocket knife with a guitar neck folding out.
+
+### Changed
+- **Home screen:** the knife mark and FretMo name (with "Mo" in amber or gold) replace the old box and guitar-neck logo.
+- **Section headers:** a back arrow, small knife mark and FretMo (with "Mo" in amber or gold) in place of the plain "‹ FretMo".
+- **App icons:** home-screen icons, maskable icon, Apple touch icon and favicons now use the new logo.
+
 ## Test build v47 (2026-12-06)
 
 Short version: fixes the installable app's top corner, which was missing the info and settings icons.
