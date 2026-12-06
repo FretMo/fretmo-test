@@ -1,0 +1,3 @@
+# Test build: not for search engines. Replace this file at launch.
+User-agent: *
+Disallow: /

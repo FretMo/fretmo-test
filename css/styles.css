@@ -224,3 +224,4 @@ details[open]>summary::before{transform:rotate(90deg)}
 summary.h2s{display:flex;align-items:center}summary.h2s h2{margin:14px 0 6px}
 details.fit{margin:6px 0}
 .grid,.acts{justify-content:center}
+.bkl{position:relative;cursor:pointer;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.bkl input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}

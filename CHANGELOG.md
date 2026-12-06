@@ -1,5 +1,13 @@
 # Changelog
 
+## Test build v46 (2026-12-06)
+
+Short version: back up and restore everything, and keep the test site out of search results.
+
+### Added
+- **Back up your data** (Settings): download one file with everything on the device (chord groups, songs, scales, tunings, tabs, metronome settings, preferences), and restore it on this or another phone. Restoring asks for confirmation before replacing anything.
+- **Search visibility:** a noindex tag and robots.txt so the test site stays out of search results. Remove both at launch.
+
 ## Test build v45 (2026-12-06)
 
 Short version: a new Saved section with songs, a tidier Tab writer, and a consistency pass across the app.
