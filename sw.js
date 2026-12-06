@@ -3,7 +3,7 @@
    cache (works with no signal), and is quietly refreshed from the network in the
    background, so updates appear the next time the app is opened.
    Bump VERSION when you add or rename files. */
-const VERSION = 'fretmo-v47';
+const VERSION = 'fretmo-v48';
 const CORE = [
   './',
   'index.html',

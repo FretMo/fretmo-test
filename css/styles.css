@@ -106,7 +106,7 @@ h1{padding-right:118px}
 .btn.sm{padding:4px 10px;min-height:32px;font-size:.85rem}
 .gh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gh h2{margin:18px 0 8px;flex:1}
 .pk{position:fixed;left:12px;right:12px;bottom:0;margin:0 auto;max-width:736px;z-index:20;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:12px 12px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
-.logo{display:block;width:min(324px,100%);height:auto}.ttl .logo{max-width:calc(100vw - 172px)}
+
 .ttl{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit;text-align:left}
 nav:empty{display:none}
 .crumb{color:var(--mut);font-size:.85rem;margin:-6px 0 10px}
@@ -225,3 +225,6 @@ summary.h2s{display:flex;align-items:center}summary.h2s h2{margin:14px 0 6px}
 details.fit{margin:6px 0}
 .grid,.acts{justify-content:center}
 .bkl{position:relative;cursor:pointer;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.bkl input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+/* Header: knife mark + FretMo (home larger; sections add a back arrow) (v48) */
+.ttl{display:inline-flex;align-items:center;gap:8px}.ttl .mk{display:inline-block;flex:none}.ttl .bk{margin-right:-2px}.ishome h1{font-size:clamp(2rem,9vw,2.5rem)}
