@@ -1,5 +1,12 @@
 # Changelog
 
+## Test build v47 (2026-12-06)
+
+Short version: fixes the installable app's top corner, which was missing the info and settings icons.
+
+### Fixed
+- The info icon, settings cog and light/dark button now sit together in the top right, as in the prototype. The installable version had only the theme button, which ended up top left.
+
 ## Test build v46 (2026-12-06)
 
 Short version: back up and restore everything, and keep the test site out of search results.
